@@ -23,6 +23,12 @@ The Event-Driven Automation Engine receives **domain events**, evaluates **busin
 
 All actions are executed **asynchronously** using message brokers, ensuring **decoupling, scalability, and fault tolerance**.
 
+> <h3>⚠️ Projeto experimental</h3>
+> 
+> Este repositório existe como um laboratório de aprendizado para explorar arquiteturas orientadas a eventos, mensageria e processamento assíncrono.
+> 
+> <strong>Não tem como objetivo ser um produto pronto para produção.</strong>
+
 ---
 
 ## 🧠 Key Concepts
