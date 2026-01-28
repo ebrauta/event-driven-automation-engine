@@ -1,4 +1,4 @@
-package com.github.automation_engine.http;
+package com.github.automation_engine.infra.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

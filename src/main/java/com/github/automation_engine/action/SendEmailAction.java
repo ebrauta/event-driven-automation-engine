@@ -1,6 +1,6 @@
 package com.github.automation_engine.action;
 
-import com.github.automation_engine.email.EmailService;
+import com.github.automation_engine.infra.services.EmailService;
 
 public class SendEmailAction implements IAction {
 

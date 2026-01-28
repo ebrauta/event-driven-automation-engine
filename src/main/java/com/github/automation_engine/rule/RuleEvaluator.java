@@ -1,6 +1,6 @@
 package com.github.automation_engine.rule;
 
-import com.github.automation_engine.database.RedisService;
+import com.github.automation_engine.infra.database.RedisService;
 import com.github.automation_engine.event.Event;
 import org.springframework.stereotype.Service;
 

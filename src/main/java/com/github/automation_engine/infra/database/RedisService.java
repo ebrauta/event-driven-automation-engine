@@ -1,4 +1,4 @@
-package com.github.automation_engine.database;
+package com.github.automation_engine.infra.database;
 
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;

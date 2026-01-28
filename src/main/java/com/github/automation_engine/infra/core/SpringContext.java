@@ -1,4 +1,4 @@
-package com.github.automation_engine.common.config;
+package com.github.automation_engine.infra.core;
 
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;

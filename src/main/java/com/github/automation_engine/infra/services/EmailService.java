@@ -1,4 +1,4 @@
-package com.github.automation_engine.email;
+package com.github.automation_engine.infra.services;
 
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;

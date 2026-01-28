@@ -1,7 +1,7 @@
 package com.github.automation_engine.action;
 
-import com.github.automation_engine.common.config.SpringContext;
-import com.github.automation_engine.email.EmailService;
+import com.github.automation_engine.infra.core.SpringContext;
+import com.github.automation_engine.infra.services.EmailService;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import java.util.Map;

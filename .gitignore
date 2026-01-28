@@ -5,10 +5,12 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 *.class
+out/
 
 ### Env / secrets ###
 .env
 application-local.yml
+.log
 
 ### STS ###
 .apt_generated
