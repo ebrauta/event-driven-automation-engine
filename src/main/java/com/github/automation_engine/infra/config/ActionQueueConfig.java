@@ -1,4 +1,4 @@
-package com.github.automation_engine.action;
+package com.github.automation_engine.infra.config;
 
 import org.springframework.amqp.core.Queue;
 import org.springframework.context.annotation.Bean;

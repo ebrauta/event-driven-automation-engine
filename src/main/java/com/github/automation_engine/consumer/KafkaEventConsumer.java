@@ -1,12 +1,16 @@
-package com.github.automation_engine.event;
+package com.github.automation_engine.consumer;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.github.automation_engine.event.Event;
 import com.github.automation_engine.rule.RuleEvaluator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
 
 @Service
 public class KafkaEventConsumer {
+    private static final Logger logger = LoggerFactory.getLogger(KafkaEventConsumer.class);
     private final ObjectMapper objectMapper;
     private final RuleEvaluator ruleEvaluator;
 
@@ -20,10 +24,10 @@ public class KafkaEventConsumer {
     public void consume(String message) {
         try {
             Event event = objectMapper.readValue(message, Event.class);
-            System.out.printf("Consumed event from Kafka: %s at %s\n", event.getType(), event.getOccurredAt());
+            logger.info("Consumed event from Kafka: {} at {}\n", event.getType(), event.getOccurredAt());
             ruleEvaluator.evaluate(event);
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error(e.getMessage());
         }
     }
 }

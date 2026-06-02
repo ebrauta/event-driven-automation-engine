@@ -2,12 +2,15 @@ package com.github.automation_engine.infra.services;
 
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 
 @Service
 public class EmailService {
+    private static final Logger logger = LoggerFactory.getLogger(EmailService.class);
     private final JavaMailSender mailSender;
 
     public EmailService(JavaMailSender mailSender) {
@@ -24,9 +27,9 @@ public class EmailService {
             helper.setFrom("no-reply@automation-engine.dev");
 
             mailSender.send(message);
-            System.out.println("Email sent to " + to);
+            logger.info("Email sent to {}", to);
         } catch (MessagingException e) {
-            System.err.println("Failed to send email: " + e.getMessage());
+            logger.error("Failed to send email: {}", e.getMessage());
         }
     }
 }

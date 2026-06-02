@@ -1,35 +1,23 @@
 package com.github.automation_engine.action;
 
-import org.springframework.web.reactive.function.client.WebClient;
+import com.github.automation_engine.infra.services.WebHookService;
 
-import java.time.Duration;
 import java.util.Map;
 
 public class WebhookAction implements IAction {
 
-    private final WebClient webClient;
+    private final WebHookService webHookService;
     private final String url;
     private final Map<String, Object> payload;
 
-    public WebhookAction(WebClient webClient, String url, Map<String, Object> payload) {
-        this.webClient = webClient;
+    public WebhookAction(WebHookService webHookService, String url, Map<String, Object> payload) {
         this.url = url;
         this.payload = payload;
+        this.webHookService = webHookService;
     }
 
     @Override
     public void execute() {
-        try {
-            webClient.post()
-                    .uri(url)
-                    .bodyValue(payload)
-                    .retrieve()
-                    .toBodilessEntity()
-                    .timeout(Duration.ofSeconds(5))
-                    .block();
-            System.out.println("Webhook sent to " + url);
-        } catch (Exception e){
-            System.err.println("Webhook failed: " + e.getMessage());
-        }
+        webHookService.send(url, payload);
     }
 }

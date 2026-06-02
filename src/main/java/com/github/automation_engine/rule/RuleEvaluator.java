@@ -2,6 +2,8 @@ package com.github.automation_engine.rule;
 
 import com.github.automation_engine.infra.database.RedisService;
 import com.github.automation_engine.event.Event;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
@@ -12,6 +14,7 @@ import java.util.List;
 
 @Service
 public class RuleEvaluator {
+    private static final Logger logger = LoggerFactory.getLogger(RuleEvaluator.class);
     private final List<IRule> rules;
     private final RedisService redisService;
 
@@ -24,13 +27,13 @@ public class RuleEvaluator {
         try {
             String eventKey = generateKey(event);
             if (redisService.isProcessed(eventKey)) {
-                System.out.println("Event already processed, skipping: " + event.getId());
+                logger.info("Event already processed, skipping: {}", event.getId());
                 return;
             }
             rules.stream().filter(r -> r.matches(event)).forEach(r -> r.execute(event));
-            redisService.markProcessed(eventKey, Duration.ofHours(24));
+            redisService.markProcessed(eventKey, Duration.ofSeconds(3));
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error(e.getMessage());
         }
     }
 

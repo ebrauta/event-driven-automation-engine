@@ -1,15 +1,19 @@
-package com.github.automation_engine.event;
+package com.github.automation_engine.producer;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.github.automation_engine.event.Event;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
 
 @Service
 public class KafkaEventProducer {
+    private static final Logger logger = LoggerFactory.getLogger(KafkaEventProducer.class);
     private final KafkaTemplate<String, String> kafkaTemplate;
     private final ObjectMapper objectMapper;
 
@@ -24,9 +28,10 @@ public class KafkaEventProducer {
         try {
             String payload = objectMapper.writeValueAsString(event);
             kafkaTemplate.send("events-topic", event.getId().toString(), payload);
-            System.out.println("Published event to Kafka: " + event.getType());
+            logger.info("Published event to Kafka: {}", event.getType());
         } catch (JsonProcessingException e) {
-            e.printStackTrace();
+            logger.error(e.getMessage());
+            throw new RuntimeException("Failed to send action to Kafka", e);
         }
     }
 }
